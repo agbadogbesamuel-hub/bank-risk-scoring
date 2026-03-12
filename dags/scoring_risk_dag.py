@@ -7,7 +7,7 @@
 # ============================================================
 
 from airflow import DAG 
-from airflow.providers.standard.operators.python import PythonOperator
+from airflow.operators.python import PythonOperator
 from airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator
 from airflow.providers.google.cloud.transfers.local_to_gcs import LocalFilesystemToGCSOperator
 from pendulum import datetime as pendulum_datetime
