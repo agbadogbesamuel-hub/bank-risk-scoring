@@ -14,13 +14,13 @@
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bank-risk-scoring-platform.bq_silver.dim_clients`
 (
-  client_ref      STRING    NOT NULL,    
-  civilite        STRING,              
-  nom             STRING,                 
-  prenom          STRING,               
-  date_naissance  DATE,                 
-  segment         STRING,              
-  region          STRING,               
+  client_ref      STRING    NOT NULL,   
+  civilite        STRING,               
+  nom             STRING,               -- Nom extrait de nom_complet
+  prenom          STRING,               -- Prénom extrait de nom_complet
+  date_naissance  DATE,                 -- Converti depuis JJ/MM/AAAA
+  segment         STRING,               
+  region          STRING, 
   _loaded_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
 )
 PARTITION BY DATE(_loaded_at)

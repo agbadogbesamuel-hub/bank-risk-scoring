@@ -66,7 +66,8 @@ bank-risk-scoring/
 │   ├── gold_procedures.sql
 │   └── gold_execute.sql
 ├── dags/                    # DAG Airflow
-│   └── scoring_risk_dag.py
+│   |── scoring_risk_dag.py
+|   └── DAG.png
 ├── docs/                    # Documentation technique
 │   └── architecture_doc.md
 └── README.md

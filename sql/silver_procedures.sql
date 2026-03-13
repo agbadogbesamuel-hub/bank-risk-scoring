@@ -143,15 +143,3 @@ BEGIN
     AND SAFE_CAST(REPLACE(TRIM(montant), ',', '.') AS FLOAT64) IS NOT NULL;
 
 END;
-
-
--- Vérifier le nombre de lignes
-SELECT COUNT(*) AS nb_lignes FROM `bank-risk-scoring-platform.bq_silver.dim_clients`;
-
--- Vérifier la qualité : dates nulles = données invalides en Bronze
-SELECT
-  COUNT(*)                                          AS total,
-  COUNTIF(date_naissance IS NULL)                   AS dates_nulles,
-  COUNTIF(nom IS NULL OR prenom IS NULL)            AS noms_incomplets,
-  COUNTIF(client_ref IS NULL)                       AS refs_nulles
-FROM `bank-risk-scoring-platform.bq_silver.dim_clients`;

@@ -7,15 +7,15 @@
 --           Refreshée quotidiennement (TRUNCATE + INSERT)
 -- ============================================================
 
-CREATE TABLE IF NOT EXISTS `bank-risk-scoring-platform.bq_gold.reporting_credit_risk`
+CREATE OR REPLACE TABLE `bank-risk-scoring-platform.bq_gold.reporting_credit_risk`
 (
   -- Identité client
-  client_ref          STRING    NOT NULL,  -- ex: CLT-00000
-  civilite            STRING,              -- M. ou Mme
+  client_ref          STRING  NOT NULL,
+  civilite            STRING,              
   nom                 STRING,
   prenom              STRING,
-  segment             STRING,              -- VIP, PARTICULIER...
-  region              STRING,              -- IDF, PACA...
+  segment             STRING,              
+  region              STRING,              
 
   -- Indicateurs financiers calculés
   revenus_mensuels    FLOAT64,             -- SUM CREDIT sur 30 jours
@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS `bank-risk-scoring-platform.bq_gold.reporting_credit_
 
   -- Score de risque final
   score_risque        STRING,              -- VERT / ORANGE / ROUGE
+
+  -- Flags de traçabilité (NOUVELLES COLONNES)
+  a_des_transactions  BOOL,                -- TRUE si le client a des transactions
+  a_des_prets_actifs  BOOL,                -- TRUE si le client a des prêts actifs
 
   -- Metadata
   date_calcul         DATE,                -- Date du calcul du score
